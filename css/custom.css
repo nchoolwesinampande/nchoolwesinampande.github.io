@@ -778,11 +778,15 @@ header.masthead:not(.x) {
 
 .portfolio-box {
     position: relative;
-    display: block;
+    display: flex;
+    flex-direction: column;
+    height: calc(100% - 16px);
     overflow: hidden;
     border-radius: 12px;
     margin: 8px;
     border: 1px solid var(--border-subtle);
+    background: var(--bg-card);
+    text-decoration: none !important;
     transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
@@ -791,28 +795,35 @@ header.masthead:not(.x) {
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
 }
 
+/* Uniform 16:9 thumbnails so captions line up across a row */
 .portfolio-box img {
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .portfolio-box:hover img {
     transform: scale(1.05);
-    filter: brightness(0.6);
 }
 
+/* Caption is an always-visible card footer (no hover needed, works on touch) */
 .portfolio-box-caption {
-    background: linear-gradient(180deg, transparent 0%, rgba(10, 14, 20, 0.95) 100%) !important;
-    opacity: 0;
-    transition: all 0.4s ease;
-    border-radius: 12px;
+    position: relative;
+    z-index: 1;
+    flex: 1 1 auto;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    padding: 2rem !important;
+    justify-content: flex-start;
+    background: var(--bg-card) !important;
+    border-top: 1px solid var(--border-subtle);
+    padding: 1rem 1.25rem 1.15rem !important;
+    transition: background 0.4s ease;
 }
 
 .portfolio-box:hover .portfolio-box-caption {
-    opacity: 1;
+    background: var(--bg-card-hover) !important;
 }
 
 .portfolio-box-caption .project-category {
@@ -825,7 +836,7 @@ header.masthead:not(.x) {
 }
 
 .portfolio-box-caption .project-name {
-    color: #ffffff !important;
+    color: var(--text-primary) !important;
     font-family: var(--font-display);
     font-size: 1rem;
     font-weight: 500;
