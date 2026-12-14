@@ -57,6 +57,29 @@
     },
     image: {
       tError: '<a href="%url%">The image #%curr%</a> could not be loaded.'
+    },
+    // Power BI cards (a.mfp-iframe) open as interactive embeds in the same gallery
+    iframe: {
+      markup: '<div class="mfp-embed">' +
+        '<div class="mfp-iframe-scaler">' +
+        '<div class="mfp-close"></div>' +
+        '<iframe class="mfp-iframe" frameborder="0" allowfullscreen></iframe>' +
+        '</div>' +
+        '<div class="mfp-embed-bar"><div class="mfp-title"></div></div>' +
+        '</div>'
+    },
+    callbacks: {
+      markupParse: function(template, values, item) {
+        if (item.type !== 'iframe') { return; }
+        var title = item.el.attr('data-title') || '';
+        var bar = $('<div>')
+          .append($('<span class="mfp-embed-name">').text(title))
+          .append($('<a class="mfp-embed-open" target="_blank" rel="noopener">')
+            .attr('href', item.src)
+            .html('Open in new tab <i class="fas fa-external-link-alt"></i>'));
+        values.title = bar.html();
+        template.find('iframe').attr('title', title);
+      }
     }
   });
 

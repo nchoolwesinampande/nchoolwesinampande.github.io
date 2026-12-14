@@ -915,6 +915,70 @@ header.masthead:not(.x) {
     font-size: 0.55rem;
 }
 
+/* — Embedded dashboard lightbox (Power BI) — */
+.mfp-iframe-holder .mfp-content {
+    /* As wide as fits while keeping the 16:9 report fully on screen */
+    max-width: min(1280px, calc((100vh - 150px) * 16 / 9));
+}
+
+.mfp-embed .mfp-iframe-scaler {
+    /* 16:9 report canvas + Power BI's bottom toolbar */
+    padding-top: calc(56.25% + 36px);
+    position: relative;
+    overflow: visible;
+    background: #0f141c;
+    border-radius: 8px;
+}
+
+.mfp-embed .mfp-iframe-scaler::before {
+    content: 'Loading dashboard…';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+}
+
+.mfp-embed .mfp-iframe-scaler iframe {
+    border-radius: 8px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+    background: transparent;
+}
+
+.mfp-embed-bar .mfp-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0.25rem 0;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: #f3f3f3;
+}
+
+.mfp-embed-open {
+    flex-shrink: 0;
+    color: var(--accent) !important;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+}
+
+.mfp-embed-open:hover {
+    text-decoration: underline;
+}
+
+.mfp-embed-open i {
+    font-size: 0.65rem;
+    margin-left: 0.25rem;
+}
+
 /* =====================================================
    CASE STUDY SECTION
    ===================================================== */
