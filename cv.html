@@ -144,6 +144,45 @@
             border: none;
         }
 
+        .cv-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cv-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: 1px solid #0071e3;
+            border-radius: 980px;
+            background: #0071e3;
+            color: #ffffff;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cv-btn--outline {
+            background: transparent;
+            border-color: var(--text-secondary);
+            color: var(--text-primary);
+        }
+
+        .cv-btn:hover {
+            background: #0062c4;
+            border-color: #0062c4;
+            color: #ffffff;
+        }
+
+        /* Browsers without a built-in PDF viewer would show an empty box */
+        .no-pdf-viewer .cv-container {
+            display: none;
+        }
+
         .back-link {
             margin-top: 2rem;
             display: inline-flex;
@@ -174,8 +213,9 @@
                 font-size: 1.5rem;
             }
 
-            .cv-container embed {
-                height: 70vh;
+            /* Phones show a blank box or only page one, so use the buttons instead */
+            .cv-container {
+                display: none;
             }
         }
     </style>
@@ -192,6 +232,15 @@
     <div class="header">
         <h1>Nchoolwe Progress Sinampande</h1>
         <p>Curriculum Vitae</p>
+    </div>
+
+    <div class="cv-actions">
+        <a class="cv-btn" href="files/Nchoolwe%20Progress%20SinampandeAll.pdf" download="Nchoolwe-Progress-Sinampande-CV.pdf">
+            <i class="fas fa-download" aria-hidden="true"></i> Download CV (PDF)
+        </a>
+        <a class="cv-btn cv-btn--outline" href="files/Nchoolwe%20Progress%20SinampandeAll.pdf" target="_blank" rel="noopener">
+            <i class="fas fa-external-link-alt" aria-hidden="true"></i> Open CV
+        </a>
     </div>
 
     <div class="cv-container">
@@ -216,6 +265,10 @@
         (function () {
             const themeToggle = document.getElementById('themeToggle');
             const body = document.body;
+
+            if (navigator.pdfViewerEnabled === false) {
+                body.classList.add('no-pdf-viewer');
+            }
 
             // Check for saved theme preference or default to dark
             const savedTheme = localStorage.getItem('theme') || 'dark';

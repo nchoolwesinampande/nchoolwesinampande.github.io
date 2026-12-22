@@ -6,6 +6,8 @@
 /* CSS Variables — Dark Mode (Default) */
 :root {
     --primary: #6ba3f7;
+    --primary-solid: #6ba3f7;   /* fills that carry text */
+    --on-primary: #0a0e14;
     --primary-dim: rgba(107, 163, 247, 0.1);
     --primary-glow: rgba(107, 163, 247, 0.2);
     --accent: #e8a44a;
@@ -28,7 +30,9 @@
 
 /* Light Mode */
 body.light-mode {
-    --primary: #4a7fd8;
+    --primary: #3a6bc0;
+    --primary-solid: #3a6bc0;
+    --on-primary: #ffffff;
     --primary-dim: rgba(74, 127, 216, 0.08);
     --primary-glow: rgba(74, 127, 216, 0.15);
     --accent: #d4903a;
@@ -178,6 +182,16 @@ body::after {
 #mainNav .nav-link:hover {
     color: var(--text-primary) !important;
     background: rgba(255, 255, 255, 0.05);
+}
+
+/* Small laptops: keep every menu item on one line and on screen */
+@media (min-width: 992px) and (max-width: 1199px) {
+    #mainNav .nav-link {
+        padding: 0.5rem 0.55rem !important;
+        margin: 0;
+        font-size: 0.75rem;
+        white-space: nowrap;
+    }
 }
 
 #mainNav.navbar-shrink {
@@ -519,8 +533,8 @@ header.masthead:not(.x) {
    BUTTONS
    ===================================================== */
 .btn-primary {
-    background: var(--primary) !important;
-    color: #ffffff !important;
+    background: var(--primary-solid) !important;
+    color: var(--on-primary) !important;
     border: none !important;
     padding: 0.875rem 2.5rem !important;
     font-weight: 600 !important;
@@ -537,7 +551,11 @@ header.masthead:not(.x) {
     background: #8bb8ff !important;
     transform: translateY(-2px);
     box-shadow: 0 8px 28px var(--primary-glow);
-    color: #ffffff !important;
+    color: var(--on-primary) !important;
+}
+
+body.light-mode .btn-primary:hover {
+    background: #2f5aa6 !important;
 }
 
 .btn-light {
@@ -844,6 +862,10 @@ header.masthead:not(.x) {
     letter-spacing: -0.01em;
 }
 
+#portfolio .text-muted {
+    color: var(--text-secondary) !important;
+}
+
 #portfolio .row {
     margin: 0 -4px;
 }
@@ -881,9 +903,9 @@ header.masthead:not(.x) {
 }
 
 .filter-btn.active {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
+    background: var(--primary-solid);
+    border-color: var(--primary-solid);
+    color: var(--on-primary);
 }
 
 /* — Portfolio Item Filtering — */
@@ -1166,9 +1188,9 @@ header.masthead:not(.x) {
 }
 
 .scroll-btn:hover {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
+    background: var(--primary-solid);
+    border-color: var(--primary-solid);
+    color: var(--on-primary);
 }
 
 .scroll-btn--left { left: -16px; }
@@ -1450,6 +1472,14 @@ header.masthead:not(.x) {
     -webkit-text-fill-color: var(--primary) !important;
 }
 
+/* .text-muted above sets a light weight, and Font Awesome has no light phone glyph */
+#contact .fas { font-weight: 900; }
+#contact .fab { font-weight: 400; }
+
+#contact .contact-tel {
+    padding: 0.2rem 0;
+}
+
 #contact a {
     color: var(--primary) !important;
     transition: all 0.3s ease;
@@ -1491,13 +1521,13 @@ footer.bg-light {
 }
 
 footer .text-muted {
-    color: var(--text-dim) !important;
+    color: var(--text-secondary) !important;
     font-size: 0.85rem;
     letter-spacing: 0.02em;
 }
 
 footer a {
-    color: var(--text-dim) !important;
+    color: var(--text-secondary) !important;
     transition: all 0.3s ease;
 }
 
@@ -1549,9 +1579,9 @@ footer a:hover {
 }
 
 #backToTop:hover {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
+    background: var(--primary-solid);
+    border-color: var(--primary-solid);
+    color: var(--on-primary);
 }
 
 /* =====================================================
@@ -1803,7 +1833,7 @@ body.light-mode footer.bg-light {
 }
 
 body.light-mode footer a {
-    color: var(--text-dim) !important;
+    color: var(--text-secondary) !important;
 }
 
 body.light-mode footer a:hover {
@@ -1818,6 +1848,20 @@ body.light-mode .btn-light {
 body.light-mode .btn-light:hover {
     background: var(--primary) !important;
     color: #ffffff !important;
+}
+
+/* The hero stays dark in light mode, so its outline button needs light text */
+body.light-mode .masthead .btn-light {
+    border-color: rgba(255, 255, 255, 0.35) !important;
+    color: #e4e9f0 !important;
+}
+
+/* The accent orange is too pale for small text on white */
+body.light-mode .service-tagline,
+body.light-mode .casestudy-label,
+body.light-mode .pub-card-action,
+body.light-mode .portfolio-box-caption .project-category {
+    color: #8a5510 !important;
 }
 
 body.light-mode .masthead::before {

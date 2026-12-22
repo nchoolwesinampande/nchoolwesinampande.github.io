@@ -83,6 +83,13 @@
     }
   });
 
+  // On phones the lightbox is too small to read a report, so let the card's own
+  // link open Power BI full screen, where pinch-zoom and landscape work
+  var phoneScreen = '(pointer: coarse) and (max-width: 767px), (pointer: coarse) and (max-height: 500px)';
+  $('.portfolio-box--embed').on('click', function(e) {
+    if (window.matchMedia(phoneScreen).matches) { e.stopPropagation(); }
+  });
+
   // Case study lightbox — hero + gallery cards share one gallery
   $('#casestudy').magnificPopup({
     delegate: 'a.casestudy-hero, a.casestudy-card',
